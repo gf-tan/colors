@@ -13,7 +13,7 @@ async function loadEssay() {
   const file = essay.dataset.text;
   let markdown;
   try {
-    const response = await fetch(file);
+    const response = await fetch(file, { cache: "no-cache" });   // always check for the newest essay text
     if (!response.ok) throw new Error(response.status);
     markdown = await response.text();
   } catch (error) {
