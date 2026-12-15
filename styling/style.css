@@ -166,8 +166,13 @@ main { padding: 4rem 1rem 8rem; }
 }
 /* Subtitle: the line below, smaller */
 #essay h1 + h2 {
-  margin: 0 0 3.5rem;
-  font-size: clamp(1.4rem, 3.4vw, 2.3rem);   /* title is 3.6rem */
+  /* Always one line: it may be wider than the text column, and on narrow
+     screens the text shrinks to fit rather than wrapping. */
+  width: min(64rem, calc(100vw - 2rem));
+  margin: 0 0 3.5rem 50%;
+  transform: translateX(-50%);     /* (not "translate": the fade-in uses that) */
+  white-space: nowrap;
+  font-size: min(2.3rem, 3.6vw);   /* title is 3.6rem */
   font-weight: 400;
   font-style: italic;
   line-height: 1.35;
