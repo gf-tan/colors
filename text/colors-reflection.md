@@ -19,7 +19,7 @@ However, after finishing my essay and uploading it onto Github, I noticed a few 
 Further, in making my essay appealing to readers, I had incorporated a blurring over my artworks (Figure C) so that readers would need to click to reveal them and click again to magnify details of the artworks (Figure D) and the process of my artmaking, from sketch to final print. However, this means that offline readers who are making a print of my webpage would only be able to extract my text and other visual media, and would need to separately retrieve my artworks. Last, my scrollytelling essay has been built around stimulating readers’ senses of sight, touch, and sound. Blind readers may miss out on my artworks and sketches given that they are concealed behind the reveal buttons while deaf readers may miss out on the additional layer of auditory enjoyment when reading my essay.
 
 <!-- Two pictures on one line = side by side. "nozoom" = no pop-up / magnifier. -->
-![Figure C. Blur cover over the linocut prints, 2026](images/figC-blur.png "nozoom")
+![Figure C. Blur cover over “Milk for Light” linocut print, 2026](images/figC-blur.png "nozoom")
 ![Figure D. Magnifying glass over a revealed print, 2026](images/figD-magnifier.png "nozoom")
 
 Overall, this multi-modal project has been a truly enriching learning experience. I was glad to make several firsts — making my first set of artworks since coming to the US for graduate studies, touring the music building and making my first music recording, and learning to use the ‘coding’ function in AI to create my first interactive essay. I am now motivated to apply these newly acquired skills and knowledge to create my own art and academic portfolio websites.
