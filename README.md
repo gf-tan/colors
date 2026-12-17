@@ -5,6 +5,8 @@ One HTML page that pulls its content out of folders sorted by media type.
 ```
 index.html                     ← the page: soundtrack bar + where the essay goes
 text/colors-essay.md           ← the essay itself (edit this)
+reflection.html                ← the Reflection page (same look; button under the byline)
+text/colors-reflection.md      ← the reflection text (edit this)
 images/                        ← figures 1–5
 audio/solid-2.mp3              ← the soundtrack
 styling/style.css              ← colours, fonts, spacing
@@ -26,6 +28,8 @@ scrolling-mechanics/scroll.js  ← loads the essay, builds figures, fades things
   ```
   ![Figure 1. “Milk for Light,” linocut print](images/fig1-milk-for-light.jpg "reveal")
   ```
+  Use `"nozoom"` instead to show a picture plainly (no pop-up, no magnifier).
+  Put two image lines directly under each other (no blank line between) to place them side by side.
 - **Galleries:** clicking a figure opens it in a pop-up viewer with a magnifying glass.
   To give a figure extra pictures (carvings, sketches) to flip through, list them under
   `GALLERIES` at the top of `scrolling-mechanics/viewer.js`. The first one listed shows first.

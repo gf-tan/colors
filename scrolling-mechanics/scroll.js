@@ -52,9 +52,36 @@ function makeFootnotes(markdown) {
 }
 
 // --- 2. ![Caption](image) → <figure> with the full-size image and a caption ---
+// Several images on one line (same paragraph) sit side by side.
 function makeFigures() {
-  essay.querySelectorAll("p > img").forEach((img) => {
+  essay.querySelectorAll("p").forEach((p) => {
+    const imgs = [...p.querySelectorAll(":scope > img")];
+    if (imgs.length === 0) return;
+    const figures = imgs.map(makeFigure);
+    if (figures.length === 1) {
+      p.replaceWith(figures[0]);
+    } else {
+      const row = document.createElement("div");
+      row.className = "figure-row";
+      row.append(...figures);
+      p.replaceWith(row);
+    }
+  });
+}
+
+function makeFigure(img) {
     const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
+    caption.textContent = img.alt;
+
+    // Images marked "nozoom" in the text file are shown plainly: no pop-up, no magnifier
+    if (img.title === "nozoom") {
+      const plain = img.cloneNode();
+      plain.removeAttribute("title");
+      figure.append(plain, caption);
+      return figure;
+    }
+
     const link = document.createElement("a");    // click to open full resolution
     link.href = img.src;
     link.target = "_blank";
@@ -81,16 +108,13 @@ function makeFigures() {
       }
     });
 
-    const caption = document.createElement("figcaption");
-    caption.textContent = img.alt;
     figure.append(link, caption);
-    img.parentElement.replaceWith(figure);
-  });
+    return figure;
 }
 
 // --- 4. Fade things in when they come into view ---
 function fadeInOnScroll() {
-  const items = essay.querySelectorAll("p, figure, h2, h3");
+  const items = essay.querySelectorAll("p, figure:not(.figure-row figure), .figure-row, h2, h3");
   const watcher = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

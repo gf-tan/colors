@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflection — Asian Colors in the American Crucible</title>
+  <!-- Font: EB Garamond (from Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+  <link rel="stylesheet" href="styling/style.css">
+</head>
+<body>
+
+  <!--
+    SOUNDTRACK BAR — stays pinned to the top of the screen.
+    To change the music, put a new file in audio/ and change src="..." below.
+  -->
+  <header id="soundtrack">
+    <audio id="track" loop preload="metadata" src="audio/solid-2.mp3"></audio>
+
+    <!-- Play / pause -->
+    <button id="play" class="plain" aria-label="Play">
+      <svg class="i-play"  viewBox="0 0 24 24"><path d="M6 3.5v17l14.5-8.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
+    </button>
+
+    <span class="label">Mood</span>
+
+    <!-- Drag to any point in the recording -->
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in recording">
+    <span id="time">0:00 / 0:00</span>
+
+    <!-- Volume: a speaker icon; click it to show the slider -->
+    <div id="volume-box">
+      <button id="volume-button" class="plain" aria-label="Volume" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div id="volume-pop" hidden>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.91" aria-label="Volume">
+      </div>
+    </div>
+  </header>
+
+  <!--
+    THE REFLECTION — the text comes from text/colors-reflection.md.
+    Figures are written inside that file like this:
+      ![Figure A. Caption text](images/figA-the-dress.jpg)
+  -->
+  <main>
+    <article id="essay" data-text="text/colors-reflection.md">
+      <p>Loading reflection…</p>
+    </article>
+
+    <footer id="byline">
+      Written by Guan-Fan Tan, COMPLIT 277<br>
+      Fall Term, Academic Year 2026–2027
+      <!-- Button back to the essay page -->
+      <a class="page-button" href="index.html">Essay</a>
+    </footer>
+
+    <!-- Footnotes are filled in automatically from the [^1] notes in the essay file -->
+    <section id="notes" hidden>
+      <h2>Notes</h2>
+      <ol id="notes-list"></ol>
+    </section>
+
+    <!-- Copyright notice -->
+    <p id="copyright">
+      © 2026 Guan-Fan Tan. All rights reserved. The reflection text, photographs, screenshots,
+      and the recording “Mood” may not be reproduced without permission.
+      Figure A photograph by Cecilia Bleasdale.
+    </p>
+  </main>
+
+  <!--
+    POP-UP VIEWER — opens when a reader clicks a figure.
+    A magnifying glass follows the pointer over the image.
+  -->
+  <div id="viewer" hidden>
+    <button id="viewer-close" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button id="viewer-prev" class="viewer-arrow" aria-label="Previous image">
+      <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+    </button>
+    <button id="viewer-next" class="viewer-arrow" aria-label="Next image">
+      <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+    <div id="viewer-frame">
+      <img id="viewer-img" alt="">
+      <div id="lens"></div>
+    </div>
+    <p id="viewer-caption"></p>
+    <!-- Thumbnails of the gallery: click one to jump to it -->
+    <div id="viewer-thumbs"></div>
+  </div>
+
+  <!-- Turns markdown into HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <!-- Makes the pop-up viewer and magnifying glass work -->
+  <script src="scrolling-mechanics/viewer.js"></script>
+  <!-- Makes the scrolling work -->
+  <script src="scrolling-mechanics/scroll.js"></script>
+  <!-- Makes the "Mood" player bar work (play, seek, volume) -->
+  <script src="scrolling-mechanics/player.js"></script>
+  <!-- The little ripple when readers click -->
+  <script src="scrolling-mechanics/ripple.js"></script>
+  <!-- Turns off right-click saving and dragging of images -->
+  <script src="scrolling-mechanics/protect.js"></script>
+</body>
+</html>

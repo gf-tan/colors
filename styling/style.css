@@ -165,6 +165,7 @@ main { padding: 4rem 1rem 8rem; }
   white-space: nowrap;
 }
 /* Subtitle: the line below, smaller */
+#essay h1:not(:has(+ h2)) { margin-bottom: 2.5rem; }   /* a title with no subtitle (Reflection page) */
 #essay h1 + h2 {
   /* Always one line: it may be wider than the text column, and on narrow
      screens the text shrinks to fit rather than wrapping. */
@@ -202,6 +203,21 @@ main { padding: 4rem 1rem 8rem; }
   max-width: 100%;
   max-height: 90vh;      /* tall prints fit on one screen */
   margin: 0 auto;
+}
+/* Two (or more) pictures side by side: put their lines next to each other in the text file */
+#essay .figure-row {
+  width: min(var(--figure-width), calc(100vw - 2rem));
+  margin: 2rem 0 2rem 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+#essay .figure-row figure { flex: 1 1 0; width: auto; margin: 0; transform: none; min-width: 0; }
+#essay .figure-row figure img { max-height: 75vh; }
+@media (max-width: 600px) {
+  #essay .figure-row { gap: 0.75rem; }
+  #essay .figure-row figcaption { font-size: 0.85rem; }
 }
 /* Linoprints start blurred: click to reveal */
 #essay figure a { position: relative; display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; }
@@ -374,6 +390,21 @@ html { scroll-padding-top: 5rem; }   /* footnote jumps don't hide under the soun
 /* --- Author line --- */
 /* Sits right after the last paragraph, slightly smaller than the essay text */
 #byline { margin-top: 0.5rem; text-align: center; color: var(--ink); font-size: 1.15rem; font-style: italic; }
+
+/* "Reflection" / "Back to the essay" button, on its own line under the byline */
+.page-button {
+  display: table;               /* own line, centred */
+  margin: 0.9rem auto 0;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-style: normal;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.page-button:hover { transform: scale(1.06); background: #6c4cb5; }
 
 /* --- Copyright notice (bottom of the page) --- */
 #copyright {
