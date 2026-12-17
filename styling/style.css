@@ -185,9 +185,9 @@ main { padding: 4rem 1rem 8rem; }
 }
 #essay p {
   margin: 0 0 1.5rem;
-  text-align: justify;         /* straight edges on both sides */
-  hyphens: auto;               /* splits long words so the spacing stays even */
-  -webkit-hyphens: auto;
+  text-align: left;            /* flush left, ragged right */
+  hyphens: manual;             /* never split words with a hyphen */
+  -webkit-hyphens: manual;
 }
 #essay a { color: var(--accent); word-break: break-word; }
 
