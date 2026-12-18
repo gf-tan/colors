@@ -20,7 +20,7 @@ Further, in making my essay appealing to readers, I had incorporated a blurring 
 
 <!-- Two pictures on one line = side by side. "nozoom" = no pop-up / magnifier. -->
 ![Figure C. Blur cover over “Milk for Light” linocut print, 2026](images/figC-blur.png "nozoom")
-![Figure D. Magnifying glass over a revealed print, 2026](images/figD-magnifier.png "nozoom")
+![Figure D. Magnifying glass over “Milk for Light” linocut print, 2026](images/figD-magnifier.png "nozoom")
 
 Overall, this multi-modal project has been a truly enriching learning experience. I was glad to make several firsts — making my first set of artworks since coming to the US for graduate studies, touring the music building and making my first music recording, and learning to use the ‘coding’ function in AI to create my first interactive essay. I am now motivated to apply these newly acquired skills and knowledge to create my own art and academic portfolio websites.
 
